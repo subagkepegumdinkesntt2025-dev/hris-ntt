@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif !important; background-color: #fdf5df; }
+    .neo-card { background-color: #ffffff; border: 4px solid #000000; border-radius: 0px; box-shadow: 8px 8px 0px #000000; }
+    .neo-input { border: 3px solid #000000 !important; border-radius: 0px; }
+    .neo-btn { background-color: #4ade80; border: 3px solid #000000; border-radius: 0px; box-shadow: 6px 6px 0px #000000; font-weight: 900; }
+  </style>
+</head>
+<body class="vh-100 d-flex justify-content-center align-items-center">
+  <div class="card neo-card" style="width: 400px;">
+    <div class="card-body p-5">
+      <h4 class="fw-bold mb-4">LOGIN HRIS</h4>
+      <form id="formLogin">
+        <div class="mb-3">
+          <input type="text" class="form-control neo-input" id="logUser" placeholder="Username" required>
+        </div>
+        <div class="mb-4">
+          <input type="password" class="form-control neo-input" id="logPass" placeholder="PIN" required>
+        </div>
+        <button type="submit" class="btn neo-btn w-100" id="btnLogin">MASUK</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    const API_URL = "https://script.google.com/macros/library/d/1TqGv2TNKmTKrm9UfaOxzuw2ccxpf9WDkq95WiVHDZ0nG3X35Gw4YAo2T/1"; // PASTE URL /exec DISINI
+
+    $('#formLogin').submit(function(e) {
+      e.preventDefault();
+      $('#btnLogin').text('MEMPROSES...');
+      
+      fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "login", user: $('#logUser').val(), pass: $('#logPass').val() })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if(data.success) {
+          localStorage.setItem('hris_pin', data.pinSesi);
+          localStorage.setItem('hris_nama', data.nama);
+          window.location.href = "dashboard.html"; // Arahkan ke file dashboard
+        } else {
+          alert(data.msg);
+          $('#btnLogin').text('MASUK');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
